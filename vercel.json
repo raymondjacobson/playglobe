@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/rpc/:path*",
+      "destination": "https://rpc.audius.co/core.v1.CoreService/:path*"
+    }
+  ]
+}
