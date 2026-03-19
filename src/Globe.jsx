@@ -65,12 +65,12 @@ export default function Globe({ plays }) {
       phi: 0,
       theta: 0.15,
       dark: 1,
-      diffuse: 1.5,
-      mapSamples: 20000,
-      mapBrightness: 2.5,
-      baseColor: [0.15, 0.15, 0.2],
-      markerColor: [0.8, 0.4, 1.0],
-      glowColor: [0.12, 0.08, 0.2],
+      diffuse: 1.2,
+      mapSamples: 24000,
+      mapBrightness: 3,
+      baseColor: [0.05, 0.1, 0.06],
+      markerColor: [0, 1, 0.53],
+      glowColor: [0, 0.15, 0.08],
       markers: [],
     })
 

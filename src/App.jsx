@@ -21,7 +21,6 @@ function App() {
         setPlays(geoPlays)
         setTotalPlays(prev => prev + geoPlays.length)
 
-        // Update feed (keep last 30)
         const feedItems = geoPlays.map(p => ({
           id: p.id,
           city: p.city,
@@ -30,7 +29,7 @@ function App() {
           trackId: p.trackId,
           timestamp: p.timestamp,
         }))
-        feedRef.current = [...feedItems, ...feedRef.current].slice(0, 30)
+        feedRef.current = [...feedItems, ...feedRef.current].slice(0, 40)
         setFeed([...feedRef.current])
       },
       (s) => setStatus(s)
@@ -38,12 +37,24 @@ function App() {
     return stop
   }, [])
 
+  const formatTime = (ts) => {
+    if (!ts) return ''
+    const d = new Date(ts)
+    return d.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })
+  }
+
   return (
     <div className="app">
       <header>
-        <h1>playglobe<sup className="tm">™</sup></h1>
+        <div className="title-row">
+          <h1>playglobe<sup className="tm">™</sup></h1>
+          <span className="status-badge">
+            <span className="live-dot" />
+            LIVE
+          </span>
+        </div>
         <p className="subtitle">
-          live plays on the <a href="https://openaudio.org" target="_blank" rel="noopener">open audio protocol</a>
+          <span className="prompt">$</span> streaming plays from <a href="https://openaudio.org" target="_blank" rel="noopener">open audio protocol</a> rpc
         </p>
       </header>
 
@@ -55,37 +66,37 @@ function App() {
             {status && (
               <>
                 <div className="stat">
+                  <span className="stat-label">BLOCK_HEIGHT</span>
                   <span className="stat-value">{status.height.toLocaleString()}</span>
-                  <span className="stat-label">block height</span>
                 </div>
                 <div className="stat">
+                  <span className="stat-label">TOTAL_TX</span>
                   <span className="stat-value">{status.totalTx.toLocaleString()}</span>
-                  <span className="stat-label">total transactions</span>
                 </div>
               </>
             )}
-            <div className="stat">
-              <span className="stat-value">
-                <span className="live-dot" />
-                {totalPlays.toLocaleString()}
-              </span>
-              <span className="stat-label">plays captured</span>
+            <div className="stat highlight">
+              <span className="stat-label">PLAYS_CAPTURED</span>
+              <span className="stat-value">{totalPlays.toLocaleString()}</span>
             </div>
           </div>
 
           <div className="feed">
-            <h3>live feed</h3>
+            <h3><span className="prompt">{'>'}</span> live_feed</h3>
             <div className="feed-list">
               {feed.map((item) => (
                 <div key={item.id} className="feed-item">
+                  <span className="feed-time">{formatTime(item.timestamp)}</span>
                   <span className="feed-location">
-                    {[item.city, item.region, item.country].filter(Boolean).join(', ') || 'Unknown'}
+                    {[item.city, item.country].filter(Boolean).join(', ') || '??'}
                   </span>
-                  <span className="feed-track">track {item.trackId}</span>
+                  <span className="feed-track">#{item.trackId}</span>
                 </div>
               ))}
               {feed.length === 0 && (
-                <div className="feed-empty">scanning blocks for plays...</div>
+                <div className="feed-empty">
+                  <span className="cursor-blink">_</span> scanning blocks...
+                </div>
               )}
             </div>
           </div>
